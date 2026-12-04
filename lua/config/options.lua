@@ -81,31 +81,18 @@ vim.o.exrc = true
 vim.o.modeline = true
 
 local ssh = vim.env.SSH_CONNECTION ~= nil
-local rex = vim.env.REX_SESSION ~= nil
-local remote = ssh or rex
+local rex = vim.env.REX_BLOCK ~= nil
 
-if remote then
-  local tmux = vim.env.TMUX ~= nil
-  local herdr = vim.env.HERDR_ENV ~= nil
+if ssh and not rex then
+  vim.g.clipboard = "osc52"
+end
 
-  if not (tmux or herdr or rex) then
-    vim.g.clipboard = "osc52"
-    return
-  end
-
-  local paste
-
-  if tmux then
-    paste = { "bash", "-c", "tmux refresh-client -l && sleep 0.05 && tmux save-buffer -" }
-  elseif herdr or rex then
-    paste = function()
-      return {
-        vim.fn.split(vim.fn.getreg(""), "\n"),
-        vim.fn.getregtype(""),
-      }
-    end
-  else
-    vim.notify("Unknown MUX detected", vim.log.levels.ERROR)
+if rex then
+  local paste = function()
+    return {
+      vim.fn.split(vim.fn.getreg(""), "\n"),
+      vim.fn.getregtype(""),
+    }
   end
 
   vim.g.clipboard = {
