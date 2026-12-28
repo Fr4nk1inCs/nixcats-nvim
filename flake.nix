@@ -189,12 +189,6 @@
                 rev = "a12c31afaf59d47004e959553a0f6ae480599d83";
                 hash = "sha256-jCMJB7jdkJ6lNR4XTf5WBg2uAS6GnN1ESrhlf/z9rd8=";
               }) "atone.nvim";
-              im-select-nvim = mkNvimPlugin (pkgs.fetchFromGitHub {
-                owner = "keaising";
-                repo = "im-select.nvim";
-                rev = "6425bea7bbacbdde71538b6d9580c1f7b0a5a010";
-                hash = "sha256-sE3ybP3Y+NcdUQWjaqpWSDRacUVbRkeV/fGYdPIjIqg=";
-              }) "im-select.nvim";
             in
             {
               general = [
@@ -228,7 +222,6 @@
                 img-clip-nvim
                 # external
                 blink-compat
-                im-select-nvim
                 # languages
                 lazydev-nvim
                 clangd_extensions-nvim
