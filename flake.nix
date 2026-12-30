@@ -211,7 +211,6 @@
                 oil-nvim
                 trouble-nvim
                 fzf-lua
-                todo-comments-nvim
                 which-key-nvim
                 flash-nvim
                 yazi-nvim
