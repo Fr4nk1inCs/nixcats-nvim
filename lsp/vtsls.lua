@@ -111,7 +111,7 @@ return {
             mode = "lsp_command",
             params = {
               command = "typescript.findAllFileReferences",
-              arguments = { vim.uri_from_bufnr(0) },
+              arguments = { vim.uri.from_buf(0) },
             },
           })
         end,
@@ -159,7 +159,7 @@ return {
         })
       end
 
-      local fname = vim.uri_to_fname(uri)
+      local fname = vim.uri.to_fname(uri)
       client:request("workspace/executeCommand", {
         command = "typescript.tsserverRequest",
         arguments = {
