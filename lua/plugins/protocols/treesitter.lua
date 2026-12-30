@@ -8,8 +8,12 @@ return {
 
     event = { "BufReadPost", "BufNewFile", "BufWritePre", "VeryLazy" },
     commands = { "TSLog", "TSUpdate", "TSInstall", "TSUninstall" },
+    opts = {
+      disabled_filetypes = {},
+    },
+    opts_extend = { "disabled_filetypes" },
 
-    config = function()
+    config = function(_, opts)
       --- Install default parsers
       if require("nixCatsUtils").isNixCats then
         local langs = vim
@@ -27,6 +31,10 @@ return {
         callback = function(args)
           local ts = require("nvim-treesitter")
           local ft = args.match
+
+          if vim.tbl_contains(opts.disabled_filetypes, ft) then
+            return
+          end
 
           local lang = vim.treesitter.language.get_lang(ft)
           if lang == nil then

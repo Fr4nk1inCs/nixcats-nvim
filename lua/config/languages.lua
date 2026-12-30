@@ -55,7 +55,7 @@ opts.bash = {
   lsp = "bashls",
   treesitter = "bash",
   formatter = "shellharden",
-  mason = { "bash-language-server", "shfmt", "shellharden", "shellcheck" },
+  mason = { "bash-language-server", "shellharden" },
 }
 
 opts.cxx = {
@@ -307,9 +307,19 @@ opts.typescript = {
 
 opts.typst = {
   lsp = "tinymist",
-  treesitter = "typst",
+  treesitter = {},
   mason = { "tinymist" },
   plugin = {
+    {
+      "kaarmu/typst.vim",
+      ft = "typst",
+    },
+    {
+      "nvim-treesitter/nvim-treesitter",
+      opts = {
+        disabled_filetypes = { "typst" },
+      },
+    },
     {
       "chomosuke/typst-preview.nvim",
       ft = "typst",
@@ -327,14 +337,6 @@ opts.typst = {
           return vim.fs.dirname(vim.fs.find(".git", { path = path, upward = true })[1])
             or vim.fn.fnamemodify(path, ":p:h")
         end,
-      },
-    },
-  },
-  {
-    "nvim-treesitter/nvim-treesitter",
-    opts = {
-      indent = {
-        disable = { "typst" },
       },
     },
   },

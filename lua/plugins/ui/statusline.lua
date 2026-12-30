@@ -2,7 +2,7 @@ return {
   {
     "nvim-lualine/lualine.nvim",
     event = "VeryLazy",
-    dependency = {
+    dependencies = {
       "folke/noice.nvim",
       "folke/trouble.nvim",
       "lewis6991/gitsigns.nvim",
@@ -72,7 +72,7 @@ return {
             end,
           },
         },
-        extensions = { "neo-tree", "lazy", "fzf" },
+        extensions = { "lazy", "fzf" },
       }
 
       -- FIXME: This is a temporary hack to get the trouble.nvim colors looking

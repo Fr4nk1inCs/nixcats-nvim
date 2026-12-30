@@ -98,18 +98,13 @@
           # this includes LSPs
           lspsAndRuntimeDeps = with pkgs; {
             general = [
-              wget
               curl
               fd
               fzf
               lazygit
-              lsof
               ripgrep
-              universal-ctags
               # editor
-              yazi
               chafa
-              lynx
               imagemagick
               ghostscript_headless
               # lsp & other utils
@@ -133,7 +128,6 @@
               yaml-language-server
               ## bash
               bash-language-server
-              shfmt
               shellharden
               ## copilot
               copilot-language-server
@@ -147,8 +141,6 @@
               harper
               ## latex
               texlab
-              ## markdown
-              markdownlint-cli2
               ## rust
               rust-analyzer
               clippy
@@ -159,7 +151,6 @@
               vtsls
               ## frontend
               biome
-              eslint
               ## toml
               tombi
               ## astro
@@ -172,7 +163,6 @@
             ]
             ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
               coreutils-prefixed
-              pngpaste
             ];
           };
 
@@ -207,20 +197,15 @@
                 fzf-lua
                 which-key-nvim
                 flash-nvim
-                yazi-nvim
                 gitsigns-nvim
                 nvim-early-retirement
                 atone-nvim
                 grug-far-nvim
-                img-clip-nvim
-                # external
-                blink-compat
                 # languages
                 lazydev-nvim
                 clangd_extensions-nvim
                 cmake-tools-nvim
                 SchemaStore-nvim
-                markdown-preview-nvim
                 render-markdown-nvim
                 rustaceanvim
                 crates-nvim
@@ -242,53 +227,15 @@
                 noice-nvim
                 lualine-nvim
                 persistence-nvim
-                # blink-indent
               ];
             };
 
-          # not loaded automatically at startup.
-          # use with packadd and an autocommand in config to achieve lazy loading
-          # NOTE: this template is using lazy.nvim so, which list you put them in is irrelevant.
-          # startupPlugins or optionalPlugins, it doesnt matter, lazy.nvim does the loading.
-          # I just put them all in startupPlugins. I could have put them all in here instead.
           optionalPlugins = { };
-
-          # shared libraries to be added to LD_LIBRARY_PATH
-          # variable available to nvim runtime
-          sharedLibraries = {
-            general = [ ];
-          };
-
-          # environmentVariables:
-          # this section is for environmentVariables that should be available
-          # at RUN TIME for plugins. Will be available to path within neovim terminal
-          environmentVariables = {
-            test = {
-              CATTESTVAR = "It worked!";
-            };
-          };
-
-          # If you know what these are, you can provide custom ones by category here.
-          # If you dont, check this link out:
-          # https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/setup-hooks/make-wrapper.sh
-          extraWrapperArgs = {
-            test = [ ''--set CATTESTVAR2 "It worked again!"'' ];
-          };
-
-          # lists of the functions you would have passed to
-          # python.withPackages or lua.withPackages
-
-          # get the path to this python environment
-          # in your lua config via
-          # vim.g.python3_host_prog
-          # or run from nvim terminal via :!<packagename>-python3
-          python3.libraries = {
-            test = [ (_: [ ]) ];
-          };
-          # populates $LUA_PATH and $LUA_CPATH
-          extraLuaPackages = {
-            test = [ (_: [ ]) ];
-          };
+          sharedLibraries = { };
+          environmentVariables = { };
+          extraWrapperArgs = { };
+          python3.libraries = { };
+          extraLuaPackages = { };
         };
 
       # And then build a package with specific categories from above here:
@@ -337,7 +284,6 @@
               in
               {
                 general = true;
-                test = false;
 
                 astro_ts_plugin = joinPath pkgs.astro-language-server [
                   "lib"
@@ -347,24 +293,7 @@
                   "language-tools"
                   "ts-plugin"
                 ];
-              }
-              // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
-                skim = toString pkgs.skimpdf;
               };
-            extra = { };
-          };
-          # an extra test package with normal lua reload for fast edits
-          # nix doesnt provide the config in this package, allowing you free rein to edit it.
-          # then you can swap back to the normal pure package when done.
-          testnvim = _: {
-            settings = {
-              wrapRc = false;
-              unwrappedCfgPath = "/absolute/path/to/config";
-            };
-            categories = {
-              general = true;
-              test = false;
-            };
             extra = { };
           };
         };
