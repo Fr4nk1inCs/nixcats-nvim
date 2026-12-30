@@ -16,10 +16,14 @@ return {
         onEdit = true,
       },
       forwardSearch = {
-        executable = "zathura",
+        executable = "sioyek",
         args = {
-          "--synctex-forward",
-          "%l:1:%f",
+          "--reuse-window",
+          "--nofocus",
+          "--forward-search-file",
+          "%f",
+          "--forward-search-line",
+          "%l",
           "%p",
         },
       },
