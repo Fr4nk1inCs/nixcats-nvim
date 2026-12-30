@@ -138,7 +138,6 @@
               ## copilot
               copilot-language-server
               ## go
-              delve
               gotools
               gopls
               gofumpt
@@ -195,7 +194,6 @@
                 lazy-nvim
                 snacks-nvim
                 plenary-nvim
-                nvim-nio
                 # coding
                 ts-comments-nvim
                 blink-cmp
@@ -203,10 +201,6 @@
                 blink-pairs
                 tabout-nvim
                 sidekick-nvim
-                # debug
-                nvim-dap
-                nvim-dap-ui
-                nvim-dap-virtual-text
                 # editor
                 oil-nvim
                 trouble-nvim
@@ -226,8 +220,6 @@
                 clangd_extensions-nvim
                 cmake-tools-nvim
                 SchemaStore-nvim
-                nvim-dap-python
-                nvim-dap-go
                 markdown-preview-nvim
                 render-markdown-nvim
                 rustaceanvim
@@ -347,22 +339,6 @@
                 general = true;
                 test = false;
 
-                debugpy_python = lib.getExe (pkgs.python3.withPackages (ps: [ ps.debugpy ]));
-                js_debug_server = joinPath pkgs.vscode-js-debug [
-                  "lib"
-                  "node_modules"
-                  "js-debug"
-                  "src"
-                  "dapDebugServer.js"
-                ];
-                codelldb = joinPath pkgs.vscode-extensions.vadimcn.vscode-lldb [
-                  "share"
-                  "vscode"
-                  "extensions"
-                  "vadimcn.vscode-lldb"
-                  "adapter"
-                  "codelldb"
-                ];
                 astro_ts_plugin = joinPath pkgs.astro-language-server [
                   "lib"
                   "node_modules"

@@ -176,7 +176,7 @@ opts.go = {
   treesitter = { "go", "gomod", "gowork", "gosum" },
   formatter = { "gofumpt", "goimports" },
   code_action = { "gomodifytags", "impl" },
-  mason = { "gopls", "delve", "goimports", "gofumpt", "gomodifytags", "impl" },
+  mason = { "gopls", "goimports", "gofumpt", "gomodifytags", "impl" },
   plugin = {
     {
       "echasnovski/mini.icons",
